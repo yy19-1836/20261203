@@ -1,9 +1,13 @@
 {
-  "//": "專案層 MCP 設定。用 Claude Code 打開這個資料夾時會問你是否啟用；啟用後輸入 /mcp 應該看到 chrome-devtools。它讓 AI 能自己打開 http://localhost:5180、操作遊戲、讀 console、截圖。",
+  "//": "專案層 MCP 設定。用 Claude Code 打開這個資料夾時會問你是否啟用；啟用後輸入 /mcp 應該看到 chrome-devtools。它讓 AI 能自己打開 http://localhost:5180、操作遊戲、讀 console、截圖。使用前要先在 web-lab 執行 npm run dev。找不到 Chrome 時，在 args 加上 --executablePath=你的瀏覽器路徑（例如 Edge：C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe），這個路徑只屬於你的電腦，不要寫進共用設定。版本固定為 1.15.0，要升級時請手動修改。",
   "mcpServers": {
     "chrome-devtools": {
       "command": "npx",
-      "args": ["chrome-devtools-mcp@latest"]
+      "args": ["-y", "chrome-devtools-mcp@1.15.0", "--usageStatistics=false"]
+    },
+    "memory": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-memory@2.2.3"]
     }
   }
 }
